@@ -1,243 +1,559 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сравнительная матрица NovaStar — 30 моделей</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Шрифт Inter -->
+    <meta name="description" content="Сравнительная матрица 30 контроллеров и медиаплееров NovaStar">
+    <meta name="theme-color" content="#f4f6f3">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233f6b52'/%3E%3Cpath d='M17 43V21l15 22V21M38 21h10v22H38' fill='none' stroke='%23f4f6f3' stroke-width='4'/%3E%3C/svg%3E">
+    <title>NovaStar — сравнение контроллеров</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- html2canvas для экспорта в PNG -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        matrix: {
-                            deep: '#060d1f',
-                            mid: '#0b1936',
-                            panel: '#0c1c3a',
-                            header: '#10244a',
-                            border: '#1e3a5f',
-                            glow: '#38bdf8'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"></script>
     <style>
+        :root {
+            /* Палитра → семантические токены → компоненты */
+            --neutral-0: oklch(0.995 0.004 150);
+            --neutral-50: oklch(0.975 0.008 150);
+            --neutral-100: oklch(0.947 0.012 150);
+            --neutral-200: oklch(0.885 0.016 150);
+            --neutral-500: oklch(0.53 0.018 155);
+            --neutral-700: oklch(0.37 0.022 155);
+            --neutral-900: oklch(0.245 0.025 155);
+            --green-50: oklch(0.95 0.025 158);
+            --green-600: oklch(0.49 0.09 158);
+            --green-700: oklch(0.41 0.08 158);
+            --red-50: oklch(0.95 0.025 25);
+            --red-700: oklch(0.45 0.13 25);
+            --amber-50: oklch(0.96 0.035 85);
+            --amber-700: oklch(0.47 0.09 75);
+
+            --surface-page: var(--neutral-50);
+            --surface-panel: var(--neutral-0);
+            --surface-subtle: var(--neutral-100);
+            --text-primary: var(--neutral-900);
+            --text-secondary: var(--neutral-700);
+            --text-muted: var(--neutral-500);
+            --border-default: var(--neutral-200);
+            --accent-primary: var(--green-600);
+            --accent-hover: var(--green-700);
+            --accent-soft: var(--green-50);
+
+            --button-bg: var(--accent-primary);
+            --button-text: var(--neutral-0);
+            --card-bg: var(--surface-panel);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --shadow-panel: 0 1px 2px oklch(0.25 0.02 155 / 0.04), 0 12px 32px oklch(0.25 0.02 155 / 0.05);
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 104px; }
         body {
-            background: linear-gradient(160deg, #060d1f 0%, #0b1936 52%, #071229 100%);
-            color: #e2e8f0;
-            min-height: 100vh;
-            background-attachment: fixed;
+            margin: 0;
+            min-width: 0;
+            min-height: 100dvh;
+            background: var(--surface-page);
+            color: var(--text-primary);
+            font-family: "Golos Text", sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
-        /* Неоновая рамка секций как на референсе */
-        .matrix-section {
-            background: linear-gradient(180deg, rgba(16, 36, 74, 0.72) 0%, rgba(10, 23, 49, 0.88) 100%);
-            border: 1.5px solid #1e3a5f;
-            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12) inset, 0 12px 32px rgba(2, 6, 23, 0.55), 0 0 22px rgba(56, 189, 248, 0.08);
-            border-radius: 14px;
+        button, input { font: inherit; }
+        button { color: inherit; }
+        button, label { -webkit-tap-highlight-color: transparent; }
+        button:not(:disabled), label:has(input:not(:disabled)) { cursor: pointer; }
+        button:disabled { cursor: wait; }
+        button:focus-visible, a:focus-visible, input:focus-visible + .switch-track {
+            outline: 3px solid oklch(0.49 0.09 158 / 0.32);
+            outline-offset: 3px;
+        }
+        ::selection { background: oklch(0.82 0.07 158); color: var(--text-primary); }
+        h1, h2, h3, p { margin: 0; }
+        h1, h2, h3 { text-wrap: balance; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
             overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
-        .matrix-section-header {
-            background: linear-gradient(90deg, rgba(22, 52, 102, 0.92) 0%, rgba(14, 34, 70, 0.85) 100%);
-            border-bottom: 1px solid #1e3a5f;
+        .skip-link {
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 50;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--text-primary);
+            color: var(--surface-panel);
+            text-decoration: none;
+            transform: translateY(-150%);
+            transition: transform 180ms var(--ease-out);
         }
-        .matrix-table th, .matrix-table td {
-            border-color: rgba(30, 58, 95, 0.75);
-        }
-        .matrix-table tbody tr:hover {
-            background: rgba(56, 189, 248, 0.06);
-        }
-        .best-val {
-            color: #7dd3fc;
-            font-weight: 700;
-            text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
-        }
-        .pixel-icon {
-            image-rendering: pixelated;
-            shape-rendering: crispEdges;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
-        }
-        .sticky-col {
+        .skip-link:focus { transform: translateY(0); }
+
+        .site-header {
             position: sticky;
-            left: 0;
+            top: 0;
             z-index: 10;
-            background: #0c1d3c;
+            background: var(--surface-panel);
+            border-bottom: 1px solid var(--border-default);
         }
-        .exporting .sticky-col {
-            position: static !important;
+        .header-inner {
+            width: min(100%, 1600px);
+            margin-inline: auto;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
         }
-        .exporting .scroll-box {
-            overflow: visible !important;
+        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .brand-symbol { width: 36px; height: 36px; flex: 0 0 auto; color: var(--accent-primary); }
+        .brand-name { font-family: "PT Serif", serif; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+        .brand-name span { color: var(--accent-primary); }
+        .brand-meta { margin-top: 3px; color: var(--text-muted); font-size: 12px; line-height: 1.35; }
+        .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+        .view-switch {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            border: 1px solid var(--border-default);
+            border-radius: 11px;
+            background: var(--surface-subtle);
         }
-        /* Скроллбар */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #060d1f; }
-        ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
-        /* Анимация уведомлений */
-        @keyframes toastUp {
-            from { transform: translateY(14px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+        .view-button {
+            min-height: 40px;
+            padding: 8px 14px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: transform 140ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
         }
-        .toast-in { animation: toastUp 0.25s ease-out forwards; }
+        .view-button:hover { color: var(--text-primary); background: oklch(0.995 0.004 150 / 0.65); }
+        .view-button.is-active { background: var(--surface-panel); color: var(--text-primary); box-shadow: 0 1px 4px oklch(0.25 0.02 155 / 0.12); }
+        .button-primary {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 10px 18px;
+            border: 1px solid var(--accent-primary);
+            border-radius: 10px;
+            background: var(--button-bg);
+            color: var(--button-text);
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px oklch(0.3 0.06 158 / 0.14);
+            transition: transform 140ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), opacity 180ms var(--ease-out);
+        }
+        .button-primary:hover:not(:disabled) { background: var(--accent-hover); box-shadow: 0 5px 14px oklch(0.3 0.06 158 / 0.18); transform: translateY(-1px); }
+        .button-primary:active:not(:disabled), .view-button:active, .preset-button:active, .device-button:active, .category-tab:active { transform: translateY(1px) scale(0.99); }
+        .button-primary:disabled { opacity: 0.62; }
+        .button-icon { width: 18px; height: 18px; flex: 0 0 auto; }
+
+        .page-shell { width: min(100%, 1600px); margin-inline: auto; padding: 40px 32px 64px; }
+        .intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+            align-items: end;
+            gap: 48px;
+            padding-bottom: 32px;
+        }
+        .intro h1 {
+            max-width: 780px;
+            font-family: "PT Serif", serif;
+            font-size: clamp(34px, 4vw, 54px);
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+        }
+        .intro-description { max-width: 68ch; margin-top: 16px; color: var(--text-secondary); font-size: 16px; line-height: 1.65; }
+        .intro-note { padding-bottom: 4px; color: var(--text-secondary); font-size: 14px; line-height: 1.65; }
+        .intro-note strong { display: block; margin-bottom: 6px; color: var(--text-primary); font-size: 15px; font-weight: 600; }
+
+        .controls {
+            padding: 24px;
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            background: var(--surface-panel);
+            box-shadow: var(--shadow-panel);
+        }
+        .controls-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+        .controls-heading h2 { font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -0.015em; }
+        .controls-heading p { margin-top: 4px; color: var(--text-muted); font-size: 13px; }
+        .selected-counter {
+            flex: 0 0 auto;
+            min-width: 64px;
+            padding: 6px 12px;
+            border: 1px solid oklch(0.8 0.045 158);
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            transition: transform 180ms var(--ease-out);
+        }
+        .selected-counter.bump { transform: scale(1.06); }
+        .preset-row { display: flex; align-items: flex-start; gap: 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-default); }
+        .control-label { flex: 0 0 auto; padding-top: 10px; color: var(--text-muted); font-size: 12px; font-weight: 500; }
+        .preset-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .preset-button, .category-tab, .device-button {
+            border: 1px solid var(--border-default);
+            background: var(--surface-panel);
+            color: var(--text-secondary);
+            transition: transform 140ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+        }
+        .preset-button {
+            min-height: 40px;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .preset-button:hover, .category-tab:hover, .device-button:hover { border-color: oklch(0.66 0.06 158); color: var(--accent-hover); background: var(--accent-soft); }
+        .preset-button.is-reset:hover { border-color: oklch(0.7 0.09 25); color: var(--red-700); background: var(--red-50); }
+        .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .category-tab {
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .category-tab.is-active { border-color: var(--accent-primary); background: var(--accent-soft); color: var(--accent-hover); }
+        .dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--neutral-500); }
+        .bg-blue-500 { background: oklch(0.57 0.13 250); }
+        .bg-blue-400 { background: oklch(0.66 0.11 240); }
+        .bg-indigo-400 { background: oklch(0.61 0.13 285); }
+        .bg-cyan-400 { background: oklch(0.65 0.1 210); }
+        .bg-cyan-300 { background: oklch(0.72 0.09 200); }
+        .bg-sky-400 { background: oklch(0.65 0.12 230); }
+        .bg-emerald-400 { background: oklch(0.63 0.11 155); }
+
+        .device-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 24px; }
+        .device-selector.is-filtered { grid-template-columns: 1fr; }
+        .device-group { min-width: 0; padding-top: 16px; border-top: 1px solid var(--border-default); }
+        .device-group-title { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 12px; font-weight: 600; line-height: 1.4; }
+        .device-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .device-button {
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 11px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.35;
+            text-align: left;
+        }
+        .device-button.is-selected { border-color: oklch(0.68 0.075 158); background: var(--accent-soft); color: var(--accent-hover); box-shadow: inset 0 0 0 1px oklch(0.68 0.075 158 / 0.18); }
+        .device-check { width: 14px; height: 14px; flex: 0 0 auto; }
+
+        .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 2px; }
+        .filter-options { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+        .switch-label { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 13px; user-select: none; }
+        .switch-label input { position: absolute; opacity: 0; pointer-events: none; }
+        .switch-track {
+            position: relative;
+            width: 38px;
+            height: 22px;
+            flex: 0 0 auto;
+            border: 1px solid var(--border-default);
+            border-radius: 999px;
+            background: var(--surface-subtle);
+            transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+        }
+        .switch-track::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            transition: transform 200ms var(--ease-out), background-color 180ms var(--ease-out);
+        }
+        .switch-label input:checked + .switch-track { border-color: var(--accent-primary); background: var(--accent-primary); }
+        .switch-label input:checked + .switch-track::after { transform: translateX(16px); background: var(--surface-panel); }
+        .mode-indicator { color: var(--text-muted); font-size: 12px; text-align: right; }
+        .mode-indicator span { color: var(--text-secondary); font-weight: 500; }
+
+        .export-container {
+            padding: 32px;
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            background: var(--surface-panel);
+            box-shadow: var(--shadow-panel);
+        }
+        .export-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; }
+        .export-heading h2 { font-family: "PT Serif", serif; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -0.025em; }
+        .export-subtitle { max-width: 54ch; margin-top: 8px; color: var(--text-muted); font-size: 13px; line-height: 1.55; }
+        .export-kicker { flex: 0 0 auto; padding-bottom: 4px; color: var(--accent-hover); font-size: 12px; font-weight: 600; white-space: nowrap; }
+        #matrix-output { display: grid; gap: 24px; view-transition-name: matrix-output; }
+        ::view-transition-old(matrix-output), ::view-transition-new(matrix-output) { animation-duration: 200ms; animation-timing-function: var(--ease-out); }
+        .matrix-section {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            background: var(--card-bg);
+            animation: section-enter 240ms var(--ease-out) both;
+        }
+        .matrix-section-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 18px; border-bottom: 1px solid var(--border-default); background: var(--surface-subtle); }
+        .matrix-section-header h3 { color: var(--text-secondary); font-size: 13px; line-height: 1.45; font-weight: 600; letter-spacing: 0.005em; }
+        .section-count { flex: 0 0 auto; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+        .scroll-box { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-gutter: stable; }
+        .matrix-table { width: 100%; min-width: 42rem; border-spacing: 0; border-collapse: separate; table-layout: auto; text-align: left; }
+        .matrix-table th, .matrix-table td { border-right: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
+        .matrix-table th:last-child, .matrix-table td:last-child { border-right: 0; }
+        .matrix-table tbody tr:last-child td { border-bottom: 0; }
+        .matrix-table thead th { padding: 16px 12px; background: var(--surface-subtle); color: var(--text-secondary); vertical-align: bottom; text-align: center; font-size: 13px; font-weight: 600; }
+        .matrix-table thead th:not(.sticky-col) { min-width: 9.5rem; }
+        .matrix-table tbody td { padding: 13px 12px; background: var(--surface-panel); color: var(--text-secondary); vertical-align: middle; text-align: center; font-size: 12px; line-height: 1.55; transition: background-color 160ms var(--ease-out); }
+        .matrix-table tbody tr:hover td { background: oklch(0.965 0.015 155); }
+        .matrix-table .sticky-col { position: sticky; left: 0; z-index: 2; width: 11rem; min-width: 11rem; max-width: 11rem; padding-left: 18px; text-align: left; }
+        .matrix-table thead .sticky-col { z-index: 3; color: var(--text-muted); font-size: 11px; font-weight: 600; vertical-align: middle; }
+        .matrix-table tbody .sticky-col { color: var(--text-primary); font-weight: 500; }
+        .device-heading { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .device-name { color: var(--text-primary); font-size: 13px; line-height: 1.35; white-space: nowrap; }
+        .enhanced-dot { display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: oklch(0.7 0.13 80); vertical-align: middle; }
+        .best-val { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--accent-hover); font-weight: 700; }
+        .best-val::before { content: ""; width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--accent-primary); }
+        .empty-value { color: var(--text-muted); }
+        .empty-state { padding: 64px 24px; border: 1px dashed var(--border-default); border-radius: var(--radius-md); text-align: center; animation: section-enter 240ms var(--ease-out) both; }
+        .empty-state p:first-child { color: var(--text-primary); font-family: "PT Serif", serif; font-size: 22px; }
+        .empty-state p:last-child { max-width: 52ch; margin: 8px auto 0; color: var(--text-muted); font-size: 13px; }
+        .pixel-icon { display: block; image-rendering: pixelated; shape-rendering: crispEdges; }
+        .w-14 { width: 3.5rem; } .w-20 { width: 5rem; } .w-24 { width: 6rem; }
+        .h-9 { height: 2.25rem; } .h-11 { height: 2.75rem; } .h-14 { height: 3.5rem; } .h-16 { height: 4rem; }
+        .mx-auto { margin-inline: auto; }
+
+        .export-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-default); }
+        .export-date { color: var(--text-muted); font-size: 11px; line-height: 1.5; }
+        .legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 18px; color: var(--text-secondary); font-size: 11px; }
+        .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+        .legend-swatch { width: 8px; height: 8px; border-radius: 2px; }
+        .legend-enhanced { background: oklch(0.7 0.13 80); }
+
+        .toast-container { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+        .toast {
+            max-width: min(380px, calc(100vw - 32px));
+            padding: 12px 16px;
+            border: 1px solid var(--border-default);
+            border-radius: 10px;
+            background: var(--surface-panel);
+            color: var(--text-primary);
+            box-shadow: 0 12px 36px oklch(0.25 0.02 155 / 0.16);
+            font-size: 13px;
+            line-height: 1.45;
+            opacity: 0;
+            transform: translateY(10px) scale(0.97);
+            transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+        }
+        .toast.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+        .toast.is-leaving { opacity: 0; transform: translateY(6px) scale(0.98); transition-duration: 140ms; }
+        .toast-success { border-color: oklch(0.72 0.08 158); }
+        .toast-warning { border-color: oklch(0.75 0.1 80); background: var(--amber-50); color: var(--amber-700); }
+        .toast-error { border-color: oklch(0.75 0.09 25); background: var(--red-50); color: var(--red-700); }
+
+        .exporting .sticky-col { position: static !important; }
+        .exporting .scroll-box { overflow: visible !important; }
+        .exporting .matrix-section, .exporting .empty-state { animation: none !important; }
+        @keyframes section-enter {
+            from { opacity: 0; transform: translateY(8px) scale(0.995); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: var(--surface-subtle); }
+        ::-webkit-scrollbar-thumb { background: oklch(0.76 0.02 155); border: 3px solid var(--surface-subtle); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        @media (max-width: 1100px) {
+            .header-inner { flex-wrap: wrap; gap: 12px 20px; }
+            .header-actions { width: 100%; justify-content: space-between; }
+            .intro { grid-template-columns: 1fr; gap: 20px; }
+            .intro-note { max-width: 68ch; }
+        }
+        @media (max-width: 760px) {
+            html { scroll-padding-top: 150px; }
+            .header-inner, .page-shell { padding-left: 16px; padding-right: 16px; }
+            .page-shell { padding-top: 28px; padding-bottom: 40px; }
+            .brand-meta { display: none; }
+            .brand-name { font-size: 20px; }
+            .header-actions { align-items: stretch; gap: 8px; }
+            .view-switch { flex: 1 1 auto; }
+            .view-button { flex: 1 1 50%; min-height: 44px; padding-inline: 10px; }
+            .button-primary { min-height: 52px; padding-inline: 14px; }
+            .intro h1 { font-size: 34px; }
+            .controls { padding: 18px 16px; border-radius: var(--radius-md); }
+            .controls-heading { gap: 16px; }
+            .preset-row { flex-direction: column; gap: 8px; }
+            .control-label { padding-top: 0; }
+            .preset-button, .category-tab, .device-button { min-height: 44px; }
+            .device-selector { grid-template-columns: 1fr; gap: 20px; }
+            .filter-bar { align-items: flex-start; flex-direction: column; gap: 12px; }
+            .filter-options { flex-direction: column; gap: 4px; }
+            .mode-indicator { text-align: left; }
+            .export-container { padding: 20px 16px; border-radius: var(--radius-md); }
+            .export-heading { align-items: flex-start; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+            .export-kicker { order: -1; }
+            .matrix-section-header { align-items: flex-start; padding: 13px 14px; }
+            .matrix-table { min-width: 40rem; }
+            .matrix-table .sticky-col { width: 8.5rem; min-width: 8.5rem; max-width: 8.5rem; padding-left: 12px; }
+            .export-footer { align-items: flex-start; flex-direction: column-reverse; }
+            .legend { justify-content: flex-start; }
+            .toast-container { right: 16px; bottom: 16px; left: 16px; align-items: stretch; }
+            .toast { max-width: none; }
+        }
+        @media (max-width: 480px) {
+            .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+            .brand { grid-column: 1; grid-row: 1; }
+            .brand-symbol { width: 32px; height: 32px; }
+            .brand-name { font-size: 19px; }
+            .header-actions { display: contents; }
+            .view-switch { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+            .button-primary { grid-column: 2; grid-row: 1; width: auto; min-height: 44px; padding: 10px 13px; }
+            .export-button-label { display: none; }
+            .intro h1 { font-size: 30px; }
+            .intro-description { font-size: 15px; }
+            .controls-heading { align-items: flex-start; }
+            .controls-heading p { max-width: 30ch; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+            ::view-transition-old(matrix-output), ::view-transition-new(matrix-output) { animation: none !important; }
+        }
     </style>
 </head>
-<body class="antialiased pb-16">
-
-    <!-- Верхняя панель -->
-    <header class="sticky top-0 z-30 border-b border-[#1e3a5f]/90 bg-[#060d1f]/85 backdrop-blur-md">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25 border border-sky-300/40">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
-                        <rect x="2" y="2" width="5" height="5"/>
-                        <rect x="9" y="2" width="5" height="5" fill-opacity="0.65"/>
-                        <rect x="2" y="9" width="5" height="5" fill-opacity="0.65"/>
-                        <rect x="9" y="9" width="5" height="5"/>
-                    </svg>
-                </div>
+<body>
+    <a class="skip-link" href="#matrix-output">Перейти к таблице</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-symbol" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect x="1" y="1" width="34" height="34" rx="9" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 24V12l8 12V12M22 12h5v12h-5" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
                 <div>
-                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white uppercase leading-none">
-                        NovaStar <span class="text-sky-400">Matrix Comparator</span>
-                    </h1>
-                    <p class="text-[11px] text-slate-400 mt-0.5 hidden sm:block">Все 30 моделей по официальным PDF-спецификациям • Pixel-art стиль корпусов</p>
+                    <div class="brand-name">NovaStar <span>Matrix</span></div>
+                    <p class="brand-meta">Технический справочник · 30 моделей</p>
                 </div>
             </div>
-
-            <div class="flex items-center gap-2">
-                <button id="btn-mode-custom" onclick="setViewMode('custom')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
-                    Сравнение (до 8)
-                </button>
-                <button id="btn-mode-matrix" onclick="setViewMode('matrix')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
-                    Секционная матрица
-                </button>
-                <button id="btn-export" onclick="exportToPNG()" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_16px_rgba(56,189,248,0.35)] cursor-pointer disabled:opacity-50">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            <div class="header-actions">
+                <div class="view-switch" role="group" aria-label="Режим отображения">
+                    <button id="btn-mode-custom" class="view-button is-active" type="button" onclick="setViewMode('custom')" aria-pressed="true">Выбранные</button>
+                    <button id="btn-mode-matrix" class="view-button" type="button" onclick="setViewMode('matrix')" aria-pressed="false">Вся матрица</button>
+                </div>
+                <button id="btn-export" class="button-primary" type="button" onclick="exportToPNG()">
+                    <svg class="button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>
                     </svg>
-                    <span class="hidden sm:inline">Экспорт в PNG</span>
-                    <span class="sm:hidden">PNG</span>
+                    <span class="export-button-label">Скачать PNG</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-[1440px] mx-auto px-4 sm:px-6 mt-5 space-y-5">
-
-        <!-- Панель выбора и пресетов -->
-        <section class="matrix-section p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-[#1e3a5f]/80">
-                <div class="flex items-center gap-3 flex-wrap">
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-sky-300">Выбор моделей</h2>
-                    <span id="selected-counter" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/40">0 / 8</span>
-                    <span class="text-xs text-slate-400">Нажмите на модели ниже или выберите готовый пресет</span>
-                </div>
-
-                <!-- Быстрые пресеты -->
-                <div class="flex flex-wrap gap-1.5">
-                    <button onclick="applyPreset('tb')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#0e2144] hover:bg-[#173363] text-amber-200 border border-amber-500/35 transition cursor-pointer">Серия TB</button>
-                    <button onclick="applyPreset('tu')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#0e2144] hover:bg-[#173363] text-violet-200 border border-violet-500/35 transition cursor-pointer">Серия TU</button>
-                    <button onclick="applyPreset('vx')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#0e2144] hover:bg-[#173363] text-sky-200 border border-sky-500/35 transition cursor-pointer">Серия VX Pro</button>
-                    <button onclick="applyPreset('vc-pro')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#0e2144] hover:bg-[#173363] text-cyan-200 border border-cyan-500/35 transition cursor-pointer">Серия VC Pro</button>
-                    <button onclick="applyPreset('h')" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#0e2144] hover:bg-[#173363] text-emerald-200 border border-emerald-500/35 transition cursor-pointer">Серия H</button>
-                    <button onclick="applyPreset('vs-10')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/50 transition cursor-pointer">VC10 vs VC10 Pro vs VX1000 Pro</button>
-                    <button onclick="applyPreset('matrix')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/50 transition cursor-pointer">Общая матрица</button>
-                    <button onclick="resetSelection()" class="px-2.5 py-1 rounded-md text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer">Сброс</button>
-                </div>
+    <main class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <div>
+                <h1 id="page-title">Сравнение контроллеров NovaStar</h1>
+                <p class="intro-description">Сопоставляйте нагрузку, видеовходы, слои и другие характеристики в одной рабочей таблице — без переключения между десятками спецификаций.</p>
             </div>
-
-            <!-- Вкладки серий -->
-            <div id="category-tabs" class="flex flex-wrap gap-1.5"></div>
-
-            <!-- Кнопки выбора устройств -->
-            <div id="device-selector" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+            <p class="intro-note"><strong>30 моделей · 7 серий</strong>Выберите до восьми устройств для подробного сравнения или откройте общую матрицу, чтобы увидеть всю линейку.</p>
         </section>
 
-        <!-- Тумблеры фильтрации -->
-        <div class="flex flex-wrap items-center justify-between gap-4 px-1">
-            <div class="flex flex-wrap items-center gap-6">
-                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                    <div class="relative">
-                        <input type="checkbox" id="toggle-diff" class="sr-only peer" onchange="renderOutput()">
-                        <div class="w-10 h-5 bg-[#0b1936] border border-[#1e3a5f] rounded-full peer peer-checked:bg-sky-500/30 peer-checked:border-sky-400 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:rounded-full after:bg-slate-400 after:transition-all peer-checked:after:translate-x-5 peer-checked:after:bg-sky-300"></div>
-                    </div>
-                    <span class="text-xs sm:text-sm font-medium text-slate-300">Только различия</span>
-                </label>
-
-                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                    <div class="relative">
-                        <input type="checkbox" id="toggle-best" class="sr-only peer" checked onchange="renderOutput()">
-                        <div class="w-10 h-5 bg-[#0b1936] border border-[#1e3a5f] rounded-full peer peer-checked:bg-sky-500/30 peer-checked:border-sky-400 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:rounded-full after:bg-slate-400 after:transition-all peer-checked:after:translate-x-5 peer-checked:after:bg-sky-300"></div>
-                    </div>
-                    <span class="text-xs sm:text-sm font-medium text-slate-300">Подсветка макс. нагрузки и портов LED</span>
-                </label>
-            </div>
-            <div class="text-xs text-slate-400">
-                Режим: <span id="mode-indicator" class="text-sky-300 font-semibold">Сравнение выбранных</span>
-            </div>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- ЭКСПОРТИРУЕМЫЙ КОНТЕЙНЕР (КАК НА РЕФЕРЕНСЕ)               -->
-        <!-- ========================================================= -->
-        <div id="export-container" class="rounded-2xl p-5 sm:p-7 space-y-5 border border-[#1e3a5f]/90 shadow-2xl" style="background: linear-gradient(160deg, #060d1f 0%, #0b1936 55%, #071229 100%);">
-
-            <!-- Главный заголовок матрицы -->
-            <div class="text-center pb-3 border-b border-sky-400/25 relative">
-                <h2 class="text-lg sm:text-2xl font-black tracking-wide text-white uppercase">
-                    РЕШЕНИЯ NOVASTAR: ВИДЕООБРАБОТКА И ВОСПРОИЗВЕДЕНИЕ — СРАВНИТЕЛЬНАЯ МАТРИЦА
-                </h2>
-                <p id="export-subtitle" class="text-xs text-sky-300/80 mt-1 font-medium">
-                    Сравнение выбранных моделей • 30 устройств в базе по официальным PDF-спецификациям
-                </p>
-                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-56 h-[2px] bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
-            </div>
-
-            <!-- Динамический вывод: либо таблица сравнения, либо секционная матрица -->
-            <div id="matrix-output" class="space-y-5"></div>
-
-            <!-- Легенда категорий как на референсе -->
-            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                <div id="export-date" class="text-[11px] text-slate-400">
-                    NovaStar Matrix Comparator • База: 30 моделей
+        <section class="controls" aria-labelledby="selector-title">
+            <div class="controls-heading">
+                <div>
+                    <h2 id="selector-title">Модели для сравнения</h2>
+                    <p>Нажмите на устройство или воспользуйтесь готовым набором.</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-[#0a1730]/90 border border-[#1e3a5f] rounded-lg px-3.5 py-2">
-                    <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
-                        <span class="w-3 h-3 rounded-sm bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.7)]"></span> Медиаплееры (TB / AD / TU)
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
-                        <span class="w-3 h-3 rounded-sm bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.7)]"></span> Всё-в-одном (VX Pro / VC / VC Pro)
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
-                        <span class="w-3 h-3 rounded-sm bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"></span> Модульные шасси (H)
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
-                        <span class="w-3 h-3 rounded-sm bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]"></span> Версии Enhanced
-                    </span>
+                <span id="selected-counter" class="selected-counter" aria-live="polite">0 / 8</span>
+            </div>
+            <div class="preset-row">
+                <span class="control-label">Быстрый выбор</span>
+                <div class="preset-list">
+                    <button class="preset-button" type="button" onclick="applyPreset('tb')">Серия TB</button>
+                    <button class="preset-button" type="button" onclick="applyPreset('tu')">Серия TU</button>
+                    <button class="preset-button" type="button" onclick="applyPreset('vx')">Серия VX Pro</button>
+                    <button class="preset-button" type="button" onclick="applyPreset('vc-pro')">Серия VC Pro</button>
+                    <button class="preset-button" type="button" onclick="applyPreset('h')">Серия H</button>
+                    <button class="preset-button" type="button" onclick="applyPreset('vs-10')">VC10 / VC10 Pro / VX1000 Pro</button>
+                    <button class="preset-button" type="button" onclick="applyPreset('matrix')">Показать все</button>
+                    <button class="preset-button is-reset" type="button" onclick="resetSelection()">Сбросить</button>
                 </div>
             </div>
+            <div id="category-tabs" class="category-tabs" role="group" aria-label="Фильтр по серии"></div>
+            <div id="device-selector" class="device-selector"></div>
+        </section>
+
+        <div class="filter-bar">
+            <div class="filter-options">
+                <label class="switch-label">
+                    <input type="checkbox" id="toggle-diff" onchange="refreshOutput()">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span>Только различия</span>
+                </label>
+                <label class="switch-label">
+                    <input type="checkbox" id="toggle-best" checked onchange="refreshOutput()">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span>Выделять максимальную нагрузку и число портов</span>
+                </label>
+            </div>
+            <div class="mode-indicator">Режим: <span id="mode-indicator">Сравнение выбранных</span></div>
         </div>
+
+        <section id="export-container" class="export-container" aria-labelledby="matrix-title">
+            <div class="export-heading">
+                <div>
+                    <h2 id="matrix-title">Сравнительная матрица</h2>
+                    <p id="export-subtitle" class="export-subtitle">Сравнение выбранных моделей · 30 устройств в базе по официальным PDF-спецификациям</p>
+                </div>
+                <span class="export-kicker">Видеообработка и воспроизведение</span>
+            </div>
+            <div id="matrix-output" aria-live="polite"></div>
+            <footer class="export-footer">
+                <div id="export-date" class="export-date">NovaStar Matrix · База: 30 моделей</div>
+                <div class="legend" aria-label="Легенда категорий">
+                    <span class="legend-item"><span class="legend-swatch bg-blue-500"></span>Медиаплееры TB / AD / TU</span>
+                    <span class="legend-item"><span class="legend-swatch bg-cyan-400"></span>Всё-в-одном VX Pro / VC / VC Pro</span>
+                    <span class="legend-item"><span class="legend-swatch bg-emerald-400"></span>Модульные шасси H</span>
+                    <span class="legend-item"><span class="legend-swatch legend-enhanced"></span>Версии Enhanced</span>
+                </div>
+            </footer>
+        </section>
     </main>
 
-    <!-- Всплывающие уведомления -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
 
     <script>
-        // ==========================================
-        // PIXEL-ART SVG ГЕНЕРАТОР КОРПУСОВ (crispEdges)
-        // ==========================================
         function getDeviceIcon(type) {
             // Компактный медиаплеер TB / AD
             if (type === 'player-small') {
@@ -530,56 +846,67 @@
         ];
 
         // Состояние
-        let viewMode = 'custom'; // 'custom' | 'matrix'
-        let selectedIds = []; // При запуске все выборы пустые (с нуля)
+        let viewMode = 'custom';
+        let selectedIds = [];
         let activeCategoryTab = 'all';
         const MAX_SELECTED = 8;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let activeTransition = null;
 
-        // ==========================================
-        // УВЕДОМЛЕНИЯ (вместо alert)
-        // ==========================================
         function showToast(msg, type = 'info') {
             const box = document.getElementById('toast-container');
+            box.querySelectorAll('.toast').forEach(item => item.remove());
             const el = document.createElement('div');
-            const cls = {
-                info: 'bg-[#0e2144]/95 border-sky-400/50 text-sky-100',
-                warning: 'bg-amber-950/95 border-amber-400/50 text-amber-200',
-                success: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-200',
-                error: 'bg-rose-950/95 border-rose-400/50 text-rose-200'
-            };
-            el.className = `toast-in pointer-events-auto px-4 py-2 rounded-lg border text-xs sm:text-sm font-medium shadow-xl ${cls[type]}`;
+            el.className = `toast toast-${type}`;
+            el.setAttribute('role', type === 'error' ? 'alert' : 'status');
             el.textContent = msg;
             box.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 2800);
+            requestAnimationFrame(() => el.classList.add('is-visible'));
+            setTimeout(() => {
+                el.classList.add('is-leaving');
+                setTimeout(() => el.remove(), reduceMotion.matches ? 0 : 150);
+            }, 2800);
         }
 
-        // ==========================================
-        // ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ
-        // ==========================================
+        function refreshOutput() {
+            if (!document.startViewTransition || reduceMotion.matches) {
+                renderOutput();
+                return;
+            }
+            if (activeTransition) activeTransition.skipTransition();
+            try {
+                const transition = document.startViewTransition(() => renderOutput());
+                activeTransition = transition;
+                transition.ready.catch(() => {});
+                transition.updateCallbackDone.catch(() => {});
+                transition.finished.catch(() => {}).finally(() => {
+                    if (activeTransition === transition) activeTransition = null;
+                });
+            } catch {
+                activeTransition = null;
+                renderOutput();
+            }
+        }
+
         function setViewMode(mode) {
             viewMode = mode;
+            const isMatrix = mode === 'matrix';
             const btnC = document.getElementById('btn-mode-custom');
             const btnM = document.getElementById('btn-mode-matrix');
-            const ind = document.getElementById('mode-indicator');
-            const sub = document.getElementById('export-subtitle');
+            btnC.classList.toggle('is-active', !isMatrix);
+            btnM.classList.toggle('is-active', isMatrix);
+            btnC.setAttribute('aria-pressed', String(!isMatrix));
+            btnM.setAttribute('aria-pressed', String(isMatrix));
 
-            if (mode === 'matrix') {
-                btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-sky-500/25 text-sky-200 border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.2)]';
-                btnC.className = 'px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-[#0e2144] text-slate-300 border-[#1e3a5f] hover:border-sky-500/50';
-                ind.textContent = 'Секционная матрица (все 30)';
-                sub.textContent = 'Секционная матрица всех 30 моделей по сериям • Официальные PDF-спецификации';
-            } else {
-                btnC.className = 'px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-sky-500/25 text-sky-200 border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.2)]';
-                btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-[#0e2144] text-slate-300 border-[#1e3a5f] hover:border-sky-500/50';
-                ind.textContent = `Сравнение выбранных (${selectedIds.length})`;
-                sub.textContent = `Сравнение выбранных моделей (${selectedIds.length}) • 30 устройств в базе`;
-            }
-            renderOutput();
+            document.getElementById('mode-indicator').textContent = isMatrix
+                ? 'Секционная матрица (все 30)'
+                : `Сравнение выбранных (${selectedIds.length})`;
+            document.getElementById('export-subtitle').textContent = isMatrix
+                ? 'Секционная матрица всех 30 моделей по сериям · Официальные PDF-спецификации'
+                : `Сравнение выбранных моделей (${selectedIds.length}) · 30 устройств в базе`;
+            refreshOutput();
         }
 
-        // ==========================================
-        // РЕНДЕР ВКЛАДОК И СЕЛЕКТОРА МОДЕЛЕЙ
-        // ==========================================
         function setCategoryTab(id) {
             activeCategoryTab = id;
             renderCategoryTabs();
@@ -589,70 +916,65 @@
         function renderCategoryTabs() {
             const box = document.getElementById('category-tabs');
             box.innerHTML = '';
-
-            const all = document.createElement('button');
-            all.onclick = () => setCategoryTab('all');
-            all.className = activeCategoryTab === 'all'
-                ? 'px-3 py-1 rounded-md text-xs font-bold border cursor-pointer bg-sky-500/25 text-sky-200 border-sky-400'
-                : 'px-3 py-1 rounded-md text-xs font-medium border cursor-pointer bg-[#0a1730] text-slate-400 border-[#1e3a5f] hover:text-white';
-            all.textContent = `Все (${DEVICES.length})`;
-            box.appendChild(all);
-
-            CATEGORIES.forEach(c => {
-                const b = document.createElement('button');
-                b.onclick = () => setCategoryTab(c.id);
-                b.className = activeCategoryTab === c.id
-                    ? `px-3 py-1 rounded-md text-xs font-bold border cursor-pointer ${c.activeTab}`
-                    : 'px-3 py-1 rounded-md text-xs font-medium border cursor-pointer bg-[#0a1730] text-slate-400 border-[#1e3a5f] hover:text-white';
-                b.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full ${c.dotClass} mr-1.5"></span>${c.name}`;
-                box.appendChild(b);
+            const categories = [{ id: 'all', name: `Все (${DEVICES.length})`, dotClass: '' }, ...CATEGORIES];
+            categories.forEach(c => {
+                const button = document.createElement('button');
+                const active = activeCategoryTab === c.id;
+                button.type = 'button';
+                button.className = `category-tab${active ? ' is-active' : ''}`;
+                button.setAttribute('aria-pressed', String(active));
+                button.onclick = () => setCategoryTab(c.id);
+                button.innerHTML = `${c.dotClass ? `<span class="dot ${c.dotClass}" aria-hidden="true"></span>` : ''}${c.name}`;
+                box.appendChild(button);
             });
         }
 
         function renderSelector() {
             const box = document.getElementById('device-selector');
             box.innerHTML = '';
+            box.classList.toggle('is-filtered', activeCategoryTab !== 'all');
             const visible = activeCategoryTab === 'all' ? CATEGORIES : CATEGORIES.filter(c => c.id === activeCategoryTab);
-            box.className = activeCategoryTab === 'all'
-                ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3'
-                : 'grid grid-cols-1 gap-3';
 
-            visible.forEach(c => {
-                const devs = DEVICES.filter(d => d.catId === c.id);
-                const card = document.createElement('div');
-                card.className = 'bg-[#08152e]/80 border border-[#1e3a5f] rounded-xl p-3 space-y-2';
-                card.innerHTML = `<div class="flex items-center gap-2 text-xs font-bold text-slate-200"><span class="w-2 h-2 rounded-full ${c.dotClass}"></span>${c.fullName}</div>`;
+            visible.forEach(category => {
+                const devices = DEVICES.filter(d => d.catId === category.id);
+                const group = document.createElement('div');
+                group.className = 'device-group';
+                group.innerHTML = `<div class="device-group-title"><span class="dot ${category.dotClass}" aria-hidden="true"></span>${category.fullName}</div>`;
+                const list = document.createElement('div');
+                list.className = 'device-list';
 
-                const wrap = document.createElement('div');
-                wrap.className = 'flex flex-wrap gap-1.5';
-                devs.forEach(d => {
-                    const sel = selectedIds.includes(d.id);
-                    const b = document.createElement('button');
-                    b.onclick = () => toggleDevice(d.id);
-                    b.className = sel
-                        ? 'px-2 py-1 rounded text-xs font-bold border cursor-pointer bg-sky-500/25 text-sky-200 border-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.2)]'
-                        : 'px-2 py-1 rounded text-xs font-medium border cursor-pointer bg-[#0e2144]/70 text-slate-300 border-[#1e3a5f] hover:border-sky-400/50 hover:text-white';
-                    b.textContent = sel ? `✓ ${d.name}` : d.name;
-                    wrap.appendChild(b);
+                devices.forEach(device => {
+                    const selected = selectedIds.includes(device.id);
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = `device-button${selected ? ' is-selected' : ''}`;
+                    button.setAttribute('aria-pressed', String(selected));
+                    button.setAttribute('aria-label', `${selected ? 'Убрать' : 'Добавить'} ${device.name} ${selected ? 'из сравнения' : 'в сравнение'}`);
+                    button.onclick = () => toggleDevice(device.id);
+                    button.innerHTML = `${selected ? '<svg class="device-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}${device.name}`;
+                    list.appendChild(button);
                 });
-                card.appendChild(wrap);
-                box.appendChild(card);
+                group.appendChild(list);
+                box.appendChild(group);
             });
 
-            document.getElementById('selected-counter').textContent = `${selectedIds.length} / ${MAX_SELECTED}`;
+            const counter = document.getElementById('selected-counter');
+            counter.textContent = `${selectedIds.length} / ${MAX_SELECTED}`;
+            counter.classList.remove('bump');
+            requestAnimationFrame(() => counter.classList.add('bump'));
+            setTimeout(() => counter.classList.remove('bump'), 190);
             if (viewMode === 'custom') {
                 document.getElementById('mode-indicator').textContent = `Сравнение выбранных (${selectedIds.length})`;
-                document.getElementById('export-subtitle').textContent = `Сравнение выбранных моделей (${selectedIds.length}) • 30 устройств в базе`;
+                document.getElementById('export-subtitle').textContent = `Сравнение выбранных моделей (${selectedIds.length}) · 30 устройств в базе`;
             }
         }
 
         function toggleDevice(id) {
-            if (viewMode === 'matrix') viewMode = 'custom';
             if (selectedIds.includes(id)) {
                 selectedIds = selectedIds.filter(x => x !== id);
             } else {
                 if (selectedIds.length >= MAX_SELECTED) {
-                    showToast(`Максимум ${MAX_SELECTED} моделей для сравнения`, 'warning');
+                    showToast(`Можно сравнивать не более ${MAX_SELECTED} моделей`, 'warning');
                     return;
                 }
                 selectedIds.push(id);
@@ -664,7 +986,7 @@
         function applyPreset(name) {
             if (name === 'matrix') {
                 setViewMode('matrix');
-                showToast('Включён режим «Секционная матрица» (все 30 моделей)', 'info');
+                showToast('Открыта общая матрица: все 30 моделей', 'info');
                 return;
             }
             const map = {
@@ -678,7 +1000,7 @@
             selectedIds = map[name] || [];
             renderSelector();
             setViewMode('custom');
-            showToast(`Пресет загружен (${selectedIds.length} моделей)`, 'info');
+            showToast(`Загружен набор: ${selectedIds.length} моделей`, 'info');
         }
 
         function resetSelection() {
@@ -688,69 +1010,61 @@
             showToast('Выбор сброшен', 'info');
         }
 
-        // ==========================================
-        // ПОСТРОЕНИЕ СЕКЦИОННОЙ ТАБЛИЦЫ (ОБЩАЯ ФУНКЦИЯ)
-        // ==========================================
         function buildMatrixSection(title, devices, rowsToRender, onlyDiff, highlightBest) {
-            const visibleRows = rowsToRender.filter(r => {
+            const visibleRows = rowsToRender.filter(row => {
                 if (!onlyDiff || devices.length < 2) return true;
-                const first = devices[0][r.key];
-                return devices.some(d => d[r.key] !== first);
+                const first = devices[0][row.key];
+                return devices.some(device => device[row.key] !== first);
             });
 
             let html = `
-                <div class="matrix-section">
-                    <div class="matrix-section-header px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-200">${title}</h3>
-                        <span class="text-[11px] font-semibold text-sky-300/80">${devices.length} мод.</span>
+                <section class="matrix-section">
+                    <div class="matrix-section-header">
+                        <h3>${title}</h3>
+                        <span class="section-count">${devices.length} мод.</span>
                     </div>
-                    <div class="scroll-box overflow-x-auto">
-                        <table class="matrix-table w-full text-left border-collapse min-w-[680px]">
+                    <div class="scroll-box">
+                        <table class="matrix-table">
                             <thead>
-                                <tr class="border-b border-[#1e3a5f] bg-[#0b1b3a]/90">
-                                    <th class="sticky-col py-3 px-4 text-xs font-bold uppercase tracking-wider text-sky-300/80 w-44 border-r">
-                                        Параметр
-                                    </th>
-            `;
+                                <tr>
+                                    <th class="sticky-col" scope="col">Параметр</th>`;
 
-            devices.forEach(d => {
-                const badge = d.enhanced
-                    ? `<span class="inline-block w-2 h-2 rounded-full bg-amber-400 ml-1 shadow-[0_0_6px_#fbbf24]" title="Есть версия Enhanced"></span>`
+            devices.forEach(device => {
+                const badge = device.enhanced
+                    ? '<span class="enhanced-dot" title="Есть версия Enhanced" aria-label="Есть версия Enhanced"></span>'
                     : '';
                 html += `
-                    <th class="py-3 px-3 text-center align-bottom border-r last:border-r-0 min-w-[140px]">
-                        <div class="flex flex-col items-center gap-1.5">
-                            ${getDeviceIcon(d.icon)}
-                            <div class="text-xs sm:text-sm font-bold text-white leading-tight whitespace-nowrap">${d.name}${badge}</div>
+                    <th scope="col">
+                        <div class="device-heading">
+                            ${getDeviceIcon(device.icon)}
+                            <div class="device-name">${device.name}${badge}</div>
                         </div>
-                    </th>
-                `;
+                    </th>`;
             });
 
-            html += `</tr></thead><tbody>`;
-
+            html += '</tr></thead><tbody>';
             if (visibleRows.length === 0) {
-                html += `<tr><td colspan="${devices.length + 1}" class="py-6 text-center text-xs text-slate-400">Все параметры идентичны — отключите «Только различия».</td></tr>`;
+                html += `<tr><td colspan="${devices.length + 1}" class="empty-value">Все параметры идентичны — отключите «Только различия».</td></tr>`;
             } else {
-                visibleRows.forEach(r => {
+                visibleRows.forEach(row => {
                     let maxVal = -Infinity;
-                    if (highlightBest && r.highlightKey && devices.length > 1) {
-                        const vals = devices.map(d => d[r.highlightKey]);
-                        if (new Set(vals).size > 1) maxVal = Math.max(...vals);
+                    if (highlightBest && row.highlightKey && devices.length > 1) {
+                        const values = devices.map(device => device[row.highlightKey]);
+                        if (new Set(values).size > 1) maxVal = Math.max(...values);
                     }
-                    html += `<tr class="border-b border-[#1e3a5f]/70 last:border-b-0 transition">
-                        <td class="sticky-col py-2.5 px-4 text-xs font-semibold text-slate-300 border-r">${r.label}</td>`;
-                    devices.forEach(d => {
-                        const val = d[r.key];
-                        const isBest = highlightBest && r.highlightKey && maxVal > 0 && d[r.highlightKey] === maxVal;
-                        const cell = isBest ? `<span class="best-val">★ ${val}</span>` : (val === '—' ? `<span class="text-slate-500">—</span>` : val);
-                        html += `<td class="py-2.5 px-3 text-center text-xs text-slate-100 border-r last:border-r-0 leading-snug">${cell}</td>`;
+                    html += `<tr><td class="sticky-col" scope="row">${row.label}</td>`;
+                    devices.forEach(device => {
+                        const value = device[row.key];
+                        const isBest = highlightBest && row.highlightKey && maxVal > 0 && device[row.highlightKey] === maxVal;
+                        const cell = isBest
+                            ? `<span class="best-val">${value}</span>`
+                            : (value === '—' ? '<span class="empty-value">—</span>' : value);
+                        html += `<td>${cell}</td>`;
                     });
-                    html += `</tr>`;
+                    html += '</tr>';
                 });
             }
-
-            html += `</tbody></table></div></div>`;
+            html += '</tbody></table></div></section>';
             return html;
         }
 
@@ -764,7 +1078,6 @@
                 const vxDevices = DEVICES.filter(d => d.catId === 'vx');
                 const vcDevices = DEVICES.filter(d => ['vc', 'vc-pro'].includes(d.catId));
                 const hDevices = DEVICES.filter(d => d.catId === 'h');
-
                 const compactRows = [
                     { key: 'loadText', label: 'Макс. нагрузка', highlightKey: 'loadNum' },
                     { key: 'ledText', label: 'Выходы LED / Слоты', highlightKey: 'ledNum' },
@@ -773,89 +1086,77 @@
                     { key: 'power', label: 'Питание / Мощность' },
                     { key: 'features', label: 'Особенности' }
                 ];
-
                 out.innerHTML =
-                    buildMatrixSection('МЕДИАПЛЕЕРЫ И ПРОЦЕССОРЫ ВОСПРОИЗВЕДЕНИЯ (СЕРИИ TB / AD / TU)', mediaPlayers, compactRows, onlyDiff, highlightBest) +
-                    buildMatrixSection('ВИДЕОКОНТРОЛЛЕРЫ ВСЁ-В-ОДНОМ (СЕРИЯ VX PRO)', vxDevices, compactRows, onlyDiff, highlightBest) +
-                    buildMatrixSection('ВИДЕОКОНТРОЛЛЕРЫ ВСЁ-В-ОДНОМ (СЕРИИ VC / VC PRO)', vcDevices, compactRows, onlyDiff, highlightBest) +
-                    buildMatrixSection('МОДУЛЬНЫЕ ВИДЕОПРОЦЕССОРЫ И СПЛАЙСЕРЫ (СЕРИЯ H)', hDevices, compactRows, onlyDiff, highlightBest);
+                    buildMatrixSection('Медиаплееры и процессоры воспроизведения · TB / AD / TU', mediaPlayers, compactRows, onlyDiff, highlightBest) +
+                    buildMatrixSection('Видеоконтроллеры всё-в-одном · VX Pro', vxDevices, compactRows, onlyDiff, highlightBest) +
+                    buildMatrixSection('Видеоконтроллеры всё-в-одном · VC / VC Pro', vcDevices, compactRows, onlyDiff, highlightBest) +
+                    buildMatrixSection('Модульные видеопроцессоры и сплайсеры · H', hDevices, compactRows, onlyDiff, highlightBest);
                 return;
             }
 
-            // Режим свободного сравнения
-            const chosen = selectedIds.map(id => DEVICES.find(d => d.id === id)).filter(Boolean);
+            const chosen = selectedIds.map(id => DEVICES.find(device => device.id === id)).filter(Boolean);
             if (chosen.length === 0) {
                 out.innerHTML = `
-                    <div class="matrix-section py-14 px-6 text-center text-slate-400">
-                        <p class="text-base font-bold text-slate-200">Выберите модели для сравнения</p>
-                        <p class="text-xs text-slate-400 mt-1">Нажмите на нужные устройства выше или переключитесь на режим «Секционная матрица».</p>
+                    <div class="empty-state">
+                        <p>Выберите модели для сравнения</p>
+                        <p>Нажмите на нужные устройства выше или откройте общую матрицу со всеми 30 моделями.</p>
                     </div>`;
                 return;
             }
-            out.innerHTML = buildMatrixSection('СРАВНЕНИЕ ВЫБРАННЫХ МОДЕЛЕЙ', chosen, SPEC_ROWS, onlyDiff, highlightBest);
+            out.innerHTML = buildMatrixSection('Сравнение выбранных моделей', chosen, SPEC_ROWS, onlyDiff, highlightBest);
         }
 
-        // ==========================================
-        // ЭКСПОРТ В PNG (БЕЗ ОБРЕЗКИ)
-        // ==========================================
         async function exportToPNG() {
             const btn = document.getElementById('btn-export');
             const container = document.getElementById('export-container');
-            const origHtml = btn.innerHTML;
-
+            const originalContent = btn.innerHTML;
+            const previousWidth = container.style.width;
+            const previousMaxWidth = container.style.maxWidth;
             btn.disabled = true;
-            btn.innerHTML = `<span class="animate-pulse">Рендер PNG...</span>`;
-
-            const prevWidth = container.style.width;
-            const prevMaxWidth = container.style.maxWidth;
+            btn.innerHTML = '<span>Создаём PNG…</span>';
 
             try {
-                // Вычисляем максимальную реальную ширину всех таблиц внутри
                 container.classList.add('exporting');
-                let maxScrollW = container.offsetWidth;
-                container.querySelectorAll('table').forEach(t => {
-                    if (t.scrollWidth + 64 > maxScrollW) maxScrollW = t.scrollWidth + 64;
+                let maxScrollWidth = container.offsetWidth;
+                container.querySelectorAll('table').forEach(table => {
+                    if (table.scrollWidth + 64 > maxScrollWidth) maxScrollWidth = table.scrollWidth + 64;
                 });
-                container.style.width = `${maxScrollW}px`;
+                container.style.width = `${maxScrollWidth}px`;
                 container.style.maxWidth = 'none';
 
                 const now = new Date();
                 document.getElementById('export-date').textContent =
-                    `Сформировано: ${now.toLocaleDateString('ru-RU')} ${now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })} • NovaStar Matrix Comparator`;
-
-                await new Promise(r => setTimeout(r, 180));
+                    `Сформировано: ${now.toLocaleDateString('ru-RU')} ${now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })} · NovaStar Matrix`;
+                await new Promise(resolve => setTimeout(resolve, 180));
 
                 const canvas = await html2canvas(container, {
                     scale: 2,
-                    backgroundColor: '#060d1f',
+                    backgroundColor: '#f4f6f3',
                     useCORS: true,
                     logging: false,
                     width: container.scrollWidth,
                     height: container.scrollHeight,
-                    windowWidth: maxScrollW + 80
+                    windowWidth: maxScrollWidth + 80
                 });
-
                 const link = document.createElement('a');
                 link.download = `novastar-${viewMode}-${new Date().toISOString().slice(0, 10)}.png`;
                 link.href = canvas.toDataURL('image/png', 1.0);
                 document.body.appendChild(link);
                 link.click();
-                document.body.removeChild(link);
-
-                showToast('Матрица сохранена в PNG!', 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Ошибка при экспорте в PNG', 'error');
+                link.remove();
+                showToast('Матрица сохранена в PNG', 'success');
+            } catch (error) {
+                console.error(error);
+                showToast('Не удалось создать PNG. Попробуйте ещё раз.', 'error');
             } finally {
                 container.classList.remove('exporting');
-                container.style.width = prevWidth;
-                container.style.maxWidth = prevMaxWidth;
+                container.style.width = previousWidth;
+                container.style.maxWidth = previousMaxWidth;
                 btn.disabled = false;
-                btn.innerHTML = origHtml;
+                btn.innerHTML = originalContent;
             }
         }
 
-        // Инициализация
         window.addEventListener('DOMContentLoaded', () => {
             renderCategoryTabs();
             renderSelector();
